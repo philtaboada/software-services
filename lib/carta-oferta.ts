@@ -4,6 +4,9 @@ export const MENU_HOST = "https://menu.wavys-technologies.com" as const;
 const MENU_ORIGIN =
   process.env.NODE_ENV === "development" ? "http://localhost:3010" : MENU_HOST;
 
+/** Spanish product landing on Wavys Menu (plans, how it works, live examples). */
+export const MENU_PRODUCT_HREF = `${MENU_HOST}/es` as const;
+
 export type CartaCaso = {
   slug: string;
   name: string;

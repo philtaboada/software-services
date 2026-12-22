@@ -118,7 +118,7 @@ export function LandingPage() {
         <div className="relative z-10 mx-auto grid min-h-[100dvh] max-w-[1440px] items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-4 lg:px-12 lg:pb-8 lg:pt-20">
           <div>
             <p data-hero-kicker className="section-label">
-              Estudio · Lima · LatAm
+              Wavys Technologies
             </p>
             <h1 className="mt-6 max-w-[15ch] font-display text-[clamp(2.2rem,5.2vw,4.6rem)] font-bold leading-[1.08] tracking-[-0.05em]">
               <span className="line-mask">
@@ -134,8 +134,7 @@ export function LandingPage() {
               data-hero-sub
               className="mt-6 max-w-[32rem] text-pretty text-[1.05rem] leading-8 text-[var(--cream-soft)]/85"
             >
-              Webs, apps y sistemas internos para negocios con tracción en Perú y
-              LatAm. Dirección visual e ingeniería con la misma mano. IA solo
+              Webs, apps y sistemas internos para empresas. Dirección visual e ingeniería con la misma mano. IA solo
               cuando aporta.
             </p>
             <div data-hero-cta className="mt-9 flex flex-col items-start gap-3 sm:flex-row">
@@ -434,9 +433,7 @@ export function LandingPage() {
               El estudio trabaja para tu resultado.
             </h2>
             <p className="mt-6 max-w-[32rem] text-[1.02rem] leading-8 text-[var(--cream-soft)]/75">
-              Lima. Diseño e ingeniería en un solo ciclo, hasta que el digital
-              deje de frenar el negocio. Sin intermediarios. Presencial cuando
-              hace falta; LatAm en remoto.
+              Trabajas directamente con el equipo de diseño e ingeniería desde la primera reunión hasta el lanzamiento.
             </p>
             <Link
               href="/equipo"

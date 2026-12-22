@@ -17,36 +17,35 @@ const rubik = Rubik({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Wavys Technologies — Software a medida y diseño en Perú / LatAm",
+    default: "Wavys Technologies — Agentes de IA y software para empresas",
     template: "%s | Wavys Technologies",
   },
   description:
-    "Estudio en Lima. Diseñamos webs, apps y sistemas internos para negocios con tracción en Perú y LatAm. IA solo cuando aporta.",
+    "Agentes de IA para empresas. Automatizamos la atención por WhatsApp, la revisión de documentos y el seguimiento en tu CRM.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Wavys Technologies — Software a medida y diseño en Perú / LatAm",
+    title: "Wavys Technologies — Agentes de IA y software para empresas",
     description:
-      "Webs, apps y sistemas internos para negocios que ya operan. Presencial en Lima; remoto para LatAm.",
+      "Conectamos agentes de IA a WhatsApp, documentos y CRM para que tu equipo pueda responder y dar seguimiento a cada consulta.",
     type: "website",
     url: SITE_URL,
     siteName: "Wavys Technologies",
-    locale: "es_PE",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Wavys Technologies — estudio de software y diseño en Lima",
+        alt: "Wavys Technologies — inteligencia artificial para empresas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wavys Technologies — Software a medida y diseño en Perú / LatAm",
+    title: "Wavys Technologies — Agentes de IA y software para empresas",
     description:
-      "Estudio en Lima. Software a medida y diseño para negocios con tracción en Perú y LatAm.",
+      "Software a medida, integración de sistemas y automatización con IA para empresas.",
     images: [OG_IMAGE],
   },
 };

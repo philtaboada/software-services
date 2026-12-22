@@ -10,12 +10,10 @@ export const CONTACT_EMAIL = "contact@wavys-technologies.com" as const;
 export const CONTACT_EMAIL_HREF =
   "mailto:contact@wavys-technologies.com?subject=Quiero%20una%20propuesta%20para%20mi%20proyecto" as const;
 
-export const OG_IMAGE = "/og-studio.png" as const;
+export const OG_IMAGE = "/og-studio.png?v=2" as const;
 
 export const NAP = {
   name: "Wavys Technologies",
-  city: "Lima, Perú",
-  region: "Perú y LatAm (remoto)",
 } as const;
 
 export const SOCIALS = {
@@ -34,12 +32,10 @@ export const STACK = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "/trabajo", label: "Trabajo" },
-  { href: "/carta-digital", label: "Carta digital" },
+  { href: "/trabajo", label: "Proyectos" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/inversion", label: "Inversión" },
-  { href: "/equipo", label: "Equipo" },
-  { href: "/blog", label: "Blog" },
+  { href: "/equipo", label: "Nosotros" },
+  { href: "/blog", label: "Radar" },
 ] as const;
 
 export const FOOTER_LINKS = [

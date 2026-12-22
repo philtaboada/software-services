@@ -41,7 +41,6 @@ export default function TerminosPage() {
           Contacto
         </h2>
         <p className="mt-4">
-          {NAP.city}.{" "}
           <a href={CONTACT_EMAIL_HREF} className="text-[var(--accent)]">
             {CONTACT_EMAIL}
           </a>

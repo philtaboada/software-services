@@ -6,7 +6,7 @@ import { STACK } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Equipo",
   description:
-    "Estudio de software a medida y diseño en Lima. Un equipo para que el digital trabaje a favor del negocio. Remoto para LatAm.",
+    "Conoce al equipo que diseña e implementa software a medida y agentes de IA para tu empresa.",
   alternates: { canonical: "/equipo" },
 };
 
@@ -28,8 +28,8 @@ export default function EquipoPage() {
               Un interlocutor
             </h2>
             <p className="mt-4 text-[0.98rem] leading-7 text-[var(--cream-soft)]/75">
-              Alcance, visual y decisión en la misma mesa. Presencial en Lima
-              cuando el proyecto lo pide; remoto para LatAm.
+              Trabajas directamente con una persona del equipo que coordina el diseño,
+              el desarrollo y las decisiones de tu proyecto.
             </p>
           </article>
           <article className="border-t border-[var(--line-strong)] pt-6">

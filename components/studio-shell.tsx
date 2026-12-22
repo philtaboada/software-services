@@ -16,7 +16,7 @@ export function StudioShell({
 
   return (
     <div
-      className={`relative bg-[var(--background)] text-[var(--cream)] ${
+      className={`relative bg-[var(--background)] text-[var(--cream)] ${pathname === "/" ? "studio-home-shell" : ""} ${
         isBlogIndex ? "h-dvh overflow-hidden" : "min-h-dvh overflow-x-clip"
       }`}
     >

@@ -12,7 +12,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_EMAIL_HREF,
   FOOTER_LINKS,
-  NAP,
   SOCIALS,
 } from "@/lib/site";
 
@@ -42,7 +41,7 @@ export function SiteFooter() {
               Wavys Technologies
             </Link>
             <p className="mt-5 max-w-[22rem] text-[0.95rem] leading-7 text-[var(--cream-soft)]/60">
-              Estudio de software a medida y diseño. {NAP.city}. {NAP.region}.
+              Ingeniería de software, diseño y automatización.
             </p>
             <p className="mt-3 text-[0.9rem] text-[var(--cream-soft)]/55">
               Respondemos en menos de 24 h hábiles.
@@ -115,7 +114,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-14 text-[0.78rem] text-[var(--muted)]">
-          © {new Date().getFullYear()} Wavys Technologies — Hecho con intención desde Lima
+          © {new Date().getFullYear()} Wavys Technologies
         </p>
       </div>
     </footer>

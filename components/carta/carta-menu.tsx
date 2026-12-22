@@ -84,7 +84,7 @@ export function CartaMenu({
             Así se ve una carta que no se queda en PDF ni en un chat.
           </p>
           <p className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-[var(--c-muted)]">
-            Wavys · carta digital · Lima
+            Wavys · carta digital
           </p>
           <div className="mt-5 flex flex-col gap-2">
             <Link

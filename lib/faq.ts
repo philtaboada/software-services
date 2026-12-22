@@ -16,12 +16,12 @@ export const FAQ_ITEMS = [
     a: "Proyecto cerrado por fases o retainer mensual para producto continuo. Un punto de contacto directo, entregas semanales y un tablero compartido.",
   },
   {
-    q: "¿Dónde están?",
-    a: "Lima, Perú. Remoto para Latinoamérica. Presencial en Lima cuando el proyecto lo pide.",
+    q: "¿Trabajan a distancia?",
+    a: "Sí. Coordinamos reuniones en línea y compartimos los avances para que tu equipo pueda revisarlos a distancia.",
   },
   {
     q: "¿Hacen IA o agentes?",
-    a: "Como capa en proyectos a medida, cuando hay ROI claro: captura, calificación y seguimiento. No es la oferta principal de este sitio ni un producto self-serve.",
+    a: "Sí. Construimos agentes de IA conectados a tus sistemas. Pueden responder consultas, extraer información de documentos y registrar oportunidades en tu CRM.",
   },
   {
     q: "¿Trabajan con startups en idea stage?",

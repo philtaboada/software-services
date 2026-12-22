@@ -8,7 +8,7 @@ import { CASES } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Trabajo",
   description:
-    "Casos en producción: Junno, Inmobiliaria Fabre, JLH Corredores y La Alcoba. Software a medida y diseño desde Lima.",
+    "Casos en producción: Junno, Inmobiliaria Fabre, JLH Corredores y La Alcoba. Software a medida y diseño.",
   alternates: { canonical: "/trabajo" },
 };
 

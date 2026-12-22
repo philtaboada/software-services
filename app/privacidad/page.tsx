@@ -18,14 +18,14 @@ export default function PrivacidadPage() {
       />
       <article className="mx-auto max-w-[720px] px-5 pb-28 text-[1rem] leading-8 text-[var(--cream-soft)]/80 sm:px-8">
         <p>
-          {NAP.name} ({NAP.city}) es responsable del tratamiento de los datos que
+          {NAP.name} es responsable del tratamiento de los datos que
           recibimos por correo, formularios o la herramienta de agendamiento.
         </p>
         <h2 className="mt-10 font-display text-[1.4rem] font-semibold text-[var(--cream)]">
           Qué recogemos
         </h2>
         <p className="mt-4">
-          Nombre, correo, empresa y el contexto del proyecto que nos cuentes.
+          Nombre, correo o número de WhatsApp, empresa y el contexto del proyecto que nos cuentes.
           Si agendas una llamada, el proveedor de calendario trata esos datos
           según su propia política.
         </p>
