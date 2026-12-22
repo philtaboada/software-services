@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import { canalDeContacto } from "@/lib/contacto";
 import { CONTACT_EMAIL_HREF } from "@/lib/site";
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "local" | "failed" | "limited">("idle");
+  const requestId = useRef<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "limited">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,28 +26,30 @@ export function ContactForm() {
       window.location.href = CONTACT_EMAIL_HREF + "&body=" + encodeURIComponent(body);
       return;
     }
+    requestId.current ??= crypto.randomUUID();
     setStatus("sending");
     try {
       const response = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, requestId: requestId.current }),
         signal: AbortSignal.timeout(15000),
       });
       if (response.status === 429) return setStatus("limited");
       const result = await response.json();
       if (!response.ok || !result.ok) return setStatus("failed");
-      setStatus(result.local ? "local" : "sent");
+      requestId.current = null;
+      setStatus("sent");
     } catch {
       setStatus("failed");
     }
   }
 
-  if (status === "sent" || status === "local") {
+  if (status === "sent") {
     return (
       <div className="lead-success" role="status">
-        <h3>{status === "local" ? "Consulta guardada en local." : "Gracias por escribirnos."}</h3>
-        <p>{status === "local" ? "En esta vista de desarrollo no se envían correos." : "El equipo de Wavys te responderá por el medio que nos dejaste."}</p>
+        <h3>Gracias por escribirnos.</h3>
+        <p>Registramos tu consulta. El equipo de Wavys te responderá por el medio que nos dejaste.</p>
         <button type="button" className="studio-text-link" onClick={() => setStatus("idle")}>Enviar otra consulta</button>
       </div>
     );
@@ -72,7 +75,7 @@ export function ContactForm() {
         <p>Usaremos tus datos para responderte. <Link href="/privacidad" target="_blank">Privacidad</Link></p>
       </div>
       {(status === "failed" || status === "limited") && (
-        <p role="alert">{status === "limited" ? "Espera un minuto para volver a intentar." : "No pudimos confirmar el envío."} <button type="submit" value="email">Abrir mi correo</button></p>
+        <p role="alert">{status === "limited" ? "Espera un minuto para volver a intentar." : "No pudimos confirmar el registro. Vuelve a intentarlo o envíanos un correo."} <button type="submit" value="email">Abrir mi correo</button></p>
       )}
     </form>
   );

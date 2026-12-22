@@ -1,4 +1,5 @@
-import { appendFile, mkdir } from "node:fs/promises";
+import { after } from "next/server";
+import { saveLead, type Lead } from "@/lib/software-leads";
 import { canalDeContacto } from "@/lib/contacto";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -31,18 +32,31 @@ export async function POST(request: Request) {
   if (!name || /[\r\n]/.test(name) || name.length > 80 || !channel || contact.length > 180 || message.length > 600) return fail(400);
   if (tooFrequent(request)) return fail(429);
 
+  const requestId = typeof body.requestId === "string" && /^[a-f0-9-]{36}$/i.test(body.requestId)
+    ? body.requestId : crypto.randomUUID();
+  const lead: Lead = { name, contact, message, channel, requestId };
+  let dealId: string;
   try {
-    const key = process.env.RESEND_API_KEY;
-    if (process.env.NODE_ENV === "development" && !key) {
-      await mkdir(".contactos", { recursive: true, mode: 0o700 });
-      const lead = { createdAt: new Date().toISOString(), name, channel, contact, message };
-      await appendFile(".contactos/consultas.ndjson", JSON.stringify(lead) + "\n", { mode: 0o600 });
-      return Response.json({ ok: true, local: true });
-    }
-    if (!key) return fail(503);
+    dealId = await saveLead(lead);
+  } catch (error) {
+    const stage = error instanceof Error ? error.message : "";
+    console.error("CRM intake failed", ["config", "lookup", "contact", "deal", "note"].includes(stage) ? stage : "connection");
+    return fail(503);
+  }
+
+  if (process.env.RESEND_API_KEY) after(() => notify(lead, dealId));
+  return Response.json({ ok: true });
+}
+
+async function notify({ name, contact, channel, message }: Lead, dealId: string) {
+  try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": dealId,
+      },
       body: JSON.stringify({
         from: `Wavys Software <${CONTACT_EMAIL}>`,
         to: [CONTACT_EMAIL],
@@ -52,9 +66,8 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok || !(await response.json()).id) return fail(502);
-    return Response.json({ ok: true });
+    if (!response.ok) console.error("CRM email notification failed", response.status);
   } catch {
-    return fail(503);
+    console.error("CRM email notification unavailable");
   }
 }
