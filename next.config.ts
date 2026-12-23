@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingRoot: projectRoot,
   images: {
+    loader: "custom",
+    loaderFile: "./image-loader.ts",
+    deviceSizes: [480, 960, 1600],
+    imageSizes: [128],
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co" },
       { protocol: "https", hostname: "*.supabase.com" },
